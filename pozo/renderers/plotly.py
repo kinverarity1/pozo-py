@@ -639,9 +639,10 @@ class Plotly(pzr.Renderer):
                                     fillcolor)
                                 # we will lock both axes completely but it seems like mutual zoom operations are ok
                                 # notes above on how to do that
-                        if themes['intervals'] == 'category':
-                            pass
-                        else:
+                        # if themes['intervals'] == 'category':
+                        #     pass
+                        # else:
+                        if True:
                             all_traces.append(go.Scatter(
                                 x=trace.get_data(clean=True),
                                 y=trace.get_depth(clean=True),
