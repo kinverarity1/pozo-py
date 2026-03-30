@@ -22,7 +22,8 @@ dependencies = [
  "kaleido >=0.2.1",
  "ipywidgets",
  "nbformat",
- "lasio"
+ "lasio",
+ "anywidget"
  ]
 
 [project.optional-dependencies]
