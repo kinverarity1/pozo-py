@@ -107,7 +107,7 @@ Where `"-"` is the fall-back theme if a mnemonic doesn't match.
 
 You can create a dictionary with this structure:
 ```
-myMnemonicTheme = pozo.themes.MnemonicDictionary({...a dictionary like above...})
+myMnemonicTheme = pozo_bugfix_fork.themes.MnemonicDictionary({...a dictionary like above...})
 myMnemonicTheme.set_fallback('key1':'value1') # optional
 myMnemonicTheme.set_fallback('key2':'value2') # optional
 graph1.set_theme(myMnemonicTheme)
@@ -135,26 +135,26 @@ Depth axis attributes are generally set by `graph()` or `render()` arguments. Th
 # height=900              # height of graph
 # javascript=[True|False] # If true, we will post process rendering to add scrollbars to big graphs
 
-graph1  = pozo.graph(depth=True, depth_pos=1)
+graph1  = pozo_bugfix_fork.graph(depth=True, depth_pos=1)
 graph1.render(depth_pos=2, height=900) # render() takes precedence
 # TODO: does this all work?
 ```
 
 # Renderers
 
-`pozo.renderers.Plotly` is the default renderer, but there is also `pozo.renderes.TreeGraph`, which is meant for development.
+`pozo_bugfix_fork.renderers.Plotly` is the default renderer, but there is also `pozo_bugfix_fork.renderes.TreeGraph`, which is meant for development.
 
-When you create a `graph`, it sets a default `pozo.themes.Plotly` renderer:
+When you create a `graph`, it sets a default `pozo_bugfix_fork.themes.Plotly` renderer:
 
 ```
 # These two statements are equivalent:
-graph1 = pozo.graph(las_object, renderer=pozo.themes.Plotly())
-graph1 = pozo.graph(las_object)
+graph1 = pozo_bugfix_fork.graph(las_object, renderer=pozo_bugfix_fork.themes.Plotly())
+graph1 = pozo_bugfix_fork.graph(las_object)
 
 # These three statements are equivalent
 graph1.render()
 graph1.renderer.render(graph1)
-pozo.renderers.Plotly().render(graph1)
+pozo_bugfix_fork.renderers.Plotly().render(graph1)
 ```
 
 ## More Control
@@ -168,11 +168,11 @@ If you need more fine-grained control over the renderer, one way would be to div
 It may be better to learn how to use `Plotly`, and then do this:
 
 ``` 
-import pozo
+import pozo_bugfix_fork
 import plotly.graph_objects as go
-graph1 = pozo.Graph(las_object) # pozo API
-layout = graph1.renderer.get_layout() # pozo API
-traces = graph2.renderer.get_traces() # pozo API
+graph1 = pozo_bugfix_fork.Graph(las_object) # pozo_bugfix_fork API
+layout = graph1.renderer.get_layout() # pozo_bugfix_fork API
+traces = graph2.renderer.get_traces() # pozo_bugfix_fork API
 ... # your modifications here
 
 fig = go.Figure(data=traces, layout=layout) # plotly API

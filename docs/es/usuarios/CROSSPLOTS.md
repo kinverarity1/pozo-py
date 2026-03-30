@@ -1,6 +1,6 @@
 # Crossplots
 
-Los Tracks son trazados creando y manipulando un objeto `pozo.Graph` (podemos llamarle `my_graph`), y entonces llamamos a `my_graph.render()`.
+Los Tracks son trazados creando y manipulando un objeto `pozo_bugfix_fork.Graph` (podemos llamarle `my_graph`), y entonces llamamos a `my_graph.render()`.
 
 
 De cualquier forma, los objetos graph pueden también trazar **crossplots**, como este primer ejemplo de densidad vs porosidad:
@@ -11,18 +11,18 @@ De cualquier forma, los objetos graph pueden también trazar **crossplots**, com
 ### Paso 1: Crear un crossplot renderizado:
 ```python
 my_graph.CrossPlot(
-	x = graph1.get_traces(pozo.HasLog("NPHI")),
-	y = graph1.get_traces(pozo.HasLog("RHOB")),
-	colors = ["depth", graph1.get_track(pozo.HasLog("GR"))],
+	x = graph1.get_traces(pozo_bugfix_fork.HasLog("NPHI")),
+	y = graph1.get_traces(pozo_bugfix_fork.HasLog("RHOB")),
+	colors = ["depth", graph1.get_track(pozo_bugfix_fork.HasLog("GR"))],
 	xrange=(45, -15),
 	yrange=(1.95, 2.945),
 	size=800,
 	depth_range=(1100, 1300),
 )
 
-# x: objeto de pozo que contiene datos del eje x
-# y: objeto de pozo que contiene datos del eje y
-# colors: lista de objetos de pozo para crear una gama de colores. Puede # incluir "depth" o ser None para no tener colores.
+# x: objeto de pozo_bugfix_fork que contiene datos del eje x
+# y: objeto de pozo_bugfix_fork que contiene datos del eje y
+# colors: lista de objetos de pozo_bugfix_fork para crear una gama de colores. Puede # incluir "depth" o ser None para no tener colores.
 # xrange, yrange: establece los rangos del eje x y el eje y
 # size: establece el tamaño del gráfico
 # depth_range: filtra el gráfico por profundidad
@@ -54,7 +54,7 @@ my_graph.render(xp=otro_renderizado_de_crossplot)
 
 ## Controlando los Gráficos Interactivos
 
-Primero, `pozo` siempre genera objetos tipo `plotly.FigureWidget`, que son gráficos de plotly. Toda la API de plotly para generar los traces, anotaciones, hacer cambios, son permitidos. Puedes acceder al objeto `plotly.FigureWidget` de esta forma:
+Primero, `pozo_bugfix_fork` siempre genera objetos tipo `plotly.FigureWidget`, que son gráficos de plotly. Toda la API de plotly para generar los traces, anotaciones, hacer cambios, son permitidos. Puedes acceder al objeto `plotly.FigureWidget` de esta forma:
 
 1) Guardándolo en una variable después de llamar `render()` (render retorna un objeto tipo figura)
 2) Accesando a la última figura generada:

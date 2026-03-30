@@ -16,11 +16,11 @@ import plotly as plotly
 import plotly.graph_objects as go
 import pint
 
-import pozo
-import pozo.renderers as pzr
-import pozo.themes as pzt
-import pozo.units as pzu
-import pozo.renderers.hacks as hacks
+import pozo_bugfix_fork
+import pozo_bugfix_fork.renderers as pzr
+import pozo_bugfix_fork.themes as pzt
+import pozo_bugfix_fork.units as pzu
+import pozo_bugfix_fork.renderers.hacks as hacks
 
 re_space = re.compile(' ')
 re_power = re.compile(r'\*\*')
@@ -146,7 +146,7 @@ GRAPH_HEIGHT_MIN = 125
 
 # move this?
 def is_array(value):
-    warnings.warn("is_array should be used from pozo", DeprecationWarning)
+    warnings.warn("is_array should be used from pozo_bugfix_fork", DeprecationWarning)
     if isinstance(value, str): return False
     if hasattr(value, "magnitude"):
         return is_array(value.magnitude)
@@ -187,7 +187,7 @@ class Plotly(pzr.Renderer):
                     width   = 1,
                     dash    = 'dot',
             )
-            if pozo.is_array(note.depth) and len(note.depth) == 2:
+            if pozo_bugfix_fork.is_array(note.depth) and len(note.depth) == 2:
                 shape['type']       = 'rect'
                 shape['y0']         = note.depth[0]
                 shape['y1']         = note.depth[1]
@@ -197,7 +197,7 @@ class Plotly(pzr.Renderer):
                 shape['fillcolor']  = note.fillcolor
                 shape['layer']      = "above"
                 shape['opacity']    = .5
-            elif pozo.is_scalar_number(note.depth):
+            elif pozo_bugfix_fork.is_scalar_number(note.depth):
                 shape['type']               = 'line'
                 shape['y0'] = shape['y1']   = note.depth
                 default_line.update(note.line)
@@ -225,7 +225,7 @@ class Plotly(pzr.Renderer):
         return shape, annotation
 
     def get_layout(self, graph, xp=None, **kwargs):
-        if not isinstance(graph, pozo.Graph):
+        if not isinstance(graph, pozo_bugfix_fork.Graph):
             raise TypeError("Layout must be supplied a graph object.")
         if not len(graph):
             raise ValueError("There are no tracks, there is nothing to lay out.")
@@ -698,13 +698,13 @@ class Plotly(pzr.Renderer):
             for selector in selectors:
                 if selector is None:
                     update(graph.get_traces(exclude=exclude))
-                if isinstance(selector, pozo.Trace):
+                if isinstance(selector, pozo_bugfix_fork.Trace):
                     update([selector])
-                elif isinstance(selector, (pozo.Axis, pozo.Track, pozo.Graph)):
+                elif isinstance(selector, (pozo_bugfix_fork.Axis, pozo_bugfix_fork.Track, pozo_bugfix_fork.Graph)):
                     update(selector.get_traces(exclude=exclude))
                 else:
                     update(graph.get_traces(selector, exclude=exclude))
-        temp_graph = pozo.Graph(list(traces.values()))
+        temp_graph = pozo_bugfix_fork.Graph(list(traces.values()))
         temp_graph.set_theme(theme)
         layout = temp_graph.renderer.get_layout(
                 temp_graph,
@@ -958,17 +958,17 @@ class CrossPlot():
         return marker
 
     def _resolve_selector_to_data(self, selector):
-        POZO_OBJS = (pozo.Graph, pozo.Track, pozo.Axis)
-        if isinstance(selector, POZO_OBJS):
+        pozo_bugfix_fork_OBJS = (pozo_bugfix_fork.Graph, pozo_bugfix_fork.Track, pozo_bugfix_fork.Axis)
+        if isinstance(selector, pozo_bugfix_fork_OBJS):
            data = selector.get_trace()
            if not data:
-               raise ValueError(f"{selector} has no pozo.Trace object")
+               raise ValueError(f"{selector} has no pozo_bugfix_fork.Trace object")
            return data
-        elif isinstance(selector, pozo.Trace):
+        elif isinstance(selector, pozo_bugfix_fork.Trace):
             if not is_array(selector.get_data()): raise TypeError(f"{selector}'s data seems weird: {selector.get_data()}")
             if not is_array(selector.get_depth()):raise TypeError(f"{selector}'s depth seems weird: {selector.get_depth()}")
             return selector
-        raise TypeError(f"{selector} does not appear to be a pozo object, it's a {type(selector)}")
+        raise TypeError(f"{selector} does not appear to be a pozo_bugfix_fork object, it's a {type(selector)}")
 
     def reinit(self, x = None, y = None, colors=[None], **kwargs):
         self.size                = kwargs.pop("size", self.size)
@@ -1238,7 +1238,7 @@ def make_xp_depth_video(folder_name, graph, start, window, end, xp=True, output=
     fade = tail.tolist() + [1]*(window_index-tail_size)
     for i, cursor in enumerate(frame_count):
         render_counter.value += 1
-        graph.note_dict['Depth Highlight-xxx'] = pozo.Note(
+        graph.note_dict['Depth Highlight-xxx'] = pozo_bugfix_fork.Note(
                 (depth[cursor], depth[cursor+window_index]),
                 show_text=False,
                 )

@@ -1,11 +1,11 @@
-import pozo
+import pozo_bugfix_fork
 
 #TODO this doesn't handle units
 #TODO xp doesn't handle units or check indices
 #TODO what else doesn't handle units
 class Note():
     def __init__(self, depth, *, line={}, text="", width=1, fillcolor = 'lightskyblue', opacity=.5, show_text=True):
-        if not ( ( pozo.is_array(depth) and len(depth) == 2 ) or pozo.is_scalar_number(depth) ):
+        if not ( ( pozo_bugfix_fork.is_array(depth) and len(depth) == 2 ) or pozo_bugfix_fork.is_scalar_number(depth) ):
             raise TypeError("depth must be two numbers in a tuple or list or just one number")
         if not isinstance(line, dict):
             raise TypeError("line must be a dictionary")

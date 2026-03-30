@@ -1,6 +1,6 @@
 # Crossplots
 
-Tracks are plotted by creating and manipulating a `pozo.Graph` object (maybe call it `my_graph`), and then calling `my_graph.render()`.
+Tracks are plotted by creating and manipulating a `pozo_bugfix_fork.Graph` object (maybe call it `my_graph`), and then calling `my_graph.render()`.
 
 
 However, graph objects can also plot **crossplots**, like this one of density and porosity:
@@ -11,18 +11,18 @@ However, graph objects can also plot **crossplots**, like this one of density an
 ### Step 1: Create a crossplot renderer:
 ```python
 my_graph.CrossPlot(
-	x = graph1.get_traces(pozo.HasLog("NPHI"))[0],
-	y = graph1.get_traces(pozo.HasLog("RHOB"))[0],
-	colors = ["depth", graph1.get_track(pozo.HasLog("GR"))],
+	x = graph1.get_traces(pozo_bugfix_fork.HasLog("NPHI"))[0],
+	y = graph1.get_traces(pozo_bugfix_fork.HasLog("RHOB"))[0],
+	colors = ["depth", graph1.get_track(pozo_bugfix_fork.HasLog("GR"))],
 	xrange=(45, -15),
 	yrange=(1.95, 2.945),
 	size=800,
 	depth_range=(1100, 1300),
 )
 
-# x: pozo object containing x axis data
-# y: pozo object contain y axis data
-# colors: list of pozo objects to create traces with color mapping. can include "depth" or be None for no colors.
+# x: pozo_bugfix_fork object containing x axis data
+# y: pozo_bugfix_fork object contain y axis data
+# colors: list of pozo_bugfix_fork objects to create traces with color mapping. can include "depth" or be None for no colors.
 # xrange, yrange: set x and y ranges
 # size: set size of graph
 # depth_range: filter graph by certain depths
@@ -54,7 +54,7 @@ my_graph.render(xp=some_other_cross_plot_renderer)
 
 ## Controlling the Interactive Graphs
 
-First, `pozo` always generates `plotly.FigureWidget` objects, which are plotly graphs. All of the plotly API for adding traces, annotations, making changes, are available. You can access the `plotly.FigureWidget` object like this:
+First, `pozo_bugfix_fork` always generates `plotly.FigureWidget` objects, which are plotly graphs. All of the plotly API for adding traces, annotations, making changes, are available. You can access the `plotly.FigureWidget` object like this:
 
 1) Saving it in a variable after calling `render()` (render returns a figure object)
 2) Accessing the last figure generated:

@@ -1,6 +1,6 @@
 import ood
-import pozo
-import pozo.themes as pzt
+import pozo_bugfix_fork
+import pozo_bugfix_fork.themes as pzt
 
 
 class Axis(ood.Item, pzt.Themeable):
@@ -20,13 +20,13 @@ class Axis(ood.Item, pzt.Themeable):
             self.add_traces(ar)
 
     def _check_types(self, *traces):
-        accepted_types = (pozo.Trace)
+        accepted_types = (pozo_bugfix_fork.Trace)
         raw_return = []
         for trace in traces:
             if isinstance(trace, list):
                 raw_return.extend(self._check_types(*trace))
             elif not isinstance(trace, accepted_types):
-                raise TypeError(f"Axis.add_traces() only accepts pozo.Trace, or a single list of pozo.Trace, not {type(trace)}")
+                raise TypeError(f"Axis.add_traces() only accepts pozo_bugfix_fork.Trace, or a single list of pozo_bugfix_fork.Trace, not {type(trace)}")
             else:
                 raw_return.append(trace)
         return raw_return
@@ -46,30 +46,30 @@ class Axis(ood.Item, pzt.Themeable):
 
     # get_items
     def get_traces(self, *selectors, **kwargs):
-        selectors = pozo.str_to_HasLog(selectors)
+        selectors = pozo_bugfix_fork.str_to_HasLog(selectors)
         return super().get_items(*selectors, **kwargs)
 
     # get_item
     def get_trace(self, selector=0, **kwargs):
-        selector = pozo.str_to_HasLog(selector)
+        selector = pozo_bugfix_fork.str_to_HasLog(selector)
         return super().get_item(selector, **kwargs)
 
     # pop items
     def pop_traces(self,  *selectors, **kwargs):
-        selectors = pozo.str_to_HasLog(selectors)
+        selectors = pozo_bugfix_fork.str_to_HasLog(selectors)
         return super().pop_items(*selectors, **kwargs)
 
     # what about whitelabelling all the other stuff
     def has_trace(self, selector):
-        selector = pozo.str_to_HasLog(selector)
+        selector = pozo_bugfix_fork.str_to_HasLog(selector)
         return super().has_item(selector)
 
     def reorder_all_traces(self, order):
-        order = pozo.str_to_HasLog(order)
+        order = pozo_bugfix_fork.str_to_HasLog(order)
         super().reorder_all_items(order)
 
     def move_traces(self, *selectors, **kwargs):
-        selectors = pozo.str_to_HasLog(selectors)
+        selectors = pozo_bugfix_fork.str_to_HasLog(selectors)
         super().move_items(*selectors, **kwargs)
 
     def get_named_tree(self):

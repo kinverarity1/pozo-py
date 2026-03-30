@@ -1,7 +1,7 @@
 import copy
 
-import pozo.themes as pzt
-import pozo.units as pzu
+import pozo_bugfix_fork.themes as pzt
+import pozo_bugfix_fork.units as pzu
 import json
 
 default_color_list = ['#636EFA', '#EF553B', '#00CC96', '#AB63FA', '#FFA15A', '#19D3F3', '#FF6692', '#B6E880', '#FF97FF', '#FECB52']

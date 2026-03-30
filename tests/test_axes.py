@@ -1,7 +1,7 @@
 import pytest
 import ood
 import ood.exceptions as e
-import pozo.traces, pozo.axes
+import pozo_bugfix_fork.traces, pozo_bugfix_fork.axes
 
 index = [1, 2, 3, 4]
 values = [0, 1, 1, 0]
@@ -11,24 +11,24 @@ values2 = [2, 3, 4, 5]
 e.NameConflictException.default_level = e.ErrorLevel.IGNORE
 e.MultiParentException.default_level = e.ErrorLevel.IGNORE
 
-d1 = pozo.traces.Trace(values, depth=index, mnemonic="md1")
-d2 = pozo.traces.Trace(values, depth=index, mnemonic="d2")
-d3 = pozo.traces.Trace(values2, depth=index, name="d3") # no maky sensy
-d4 = pozo.traces.Trace(values2, depth=index, mnemonic="md4")
-d5 = pozo.traces.Trace(values, depth=index2, mnemonic="md5")
-d6 = pozo.traces.Trace(values, depth=index2, mnemonic="md6")
-d7 = pozo.traces.Trace(values2, depth=index2, mnemonic="md7")
-d8 = pozo.traces.Trace(values2, depth=index2, mnemonic="md8")
+d1 = pozo_bugfix_fork.traces.Trace(values, depth=index, mnemonic="md1")
+d2 = pozo_bugfix_fork.traces.Trace(values, depth=index, mnemonic="d2")
+d3 = pozo_bugfix_fork.traces.Trace(values2, depth=index, name="d3") # no maky sensy
+d4 = pozo_bugfix_fork.traces.Trace(values2, depth=index, mnemonic="md4")
+d5 = pozo_bugfix_fork.traces.Trace(values, depth=index2, mnemonic="md5")
+d6 = pozo_bugfix_fork.traces.Trace(values, depth=index2, mnemonic="md6")
+d7 = pozo_bugfix_fork.traces.Trace(values2, depth=index2, mnemonic="md7")
+d8 = pozo_bugfix_fork.traces.Trace(values2, depth=index2, mnemonic="md8")
 
 
 def test_axis():
-    a = pozo.axes.Axis()
-    assert isinstance(a, pozo.axes.Axis)
+    a = pozo_bugfix_fork.axes.Axis()
+    assert isinstance(a, pozo_bugfix_fork.axes.Axis)
     assert a.get_traces() == []
     with pytest.raises(ValueError):
         assert a.get_trace(None)
     assert a.pop_traces() == []
-    b = pozo.axes.Axis(d1)
+    b = pozo_bugfix_fork.axes.Axis(d1)
     assert len(b.get_traces()) ==1
     assert len(b) == 1
     assert b.get_trace(d1.get_name()) == d1
@@ -37,9 +37,9 @@ def test_axis():
     assert b.get_trace("md1") == d1
     assert b.get_trace('astoasi') == None
     assert b.get_trace(5) == None
-    c = pozo.axes.Axis(*[d1, d2])
-    d = pozo.axes.Axis(*[d1, d2], d3)
-    e = pozo.axes.Axis(*[d4, d5], d6)
+    c = pozo_bugfix_fork.axes.Axis(*[d1, d2])
+    d = pozo_bugfix_fork.axes.Axis(*[d1, d2], d3)
+    e = pozo_bugfix_fork.axes.Axis(*[d4, d5], d6)
     assert e._count_dictionary() == 3
     assert len(e.get_traces()) == 3
     assert e._count_dictionary() == len(e.get_traces())

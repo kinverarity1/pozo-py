@@ -2,7 +2,7 @@ import copy
 import colour
 import json
 from IPython.display import display, HTML
-import pozo.themes.mnemonic_tables as tables
+import pozo_bugfix_fork.themes.mnemonic_tables as tables
 
 ThemeValues = dict(color="Can be a single color value or list of color values from colour package",
                    track_width="A number in pixels",
@@ -19,7 +19,7 @@ def help():
     display(HTML(f"<pre>{json.dumps(ThemeValues, indent=4)}</pre>"))
     display("A dictionary with those values or less can be passed directly to set_theme(), or:")
     display("Said dictionary can be the value in a key-->value dictionary (say \"myDict\") where")
-    display("keys represent mnemonics. set_theme(pozo.themes.MnemonicDictionary(myDict))")
+    display("keys represent mnemonics. set_theme(pozo_bugfix_fork.themes.MnemonicDictionary(myDict))")
     display("Themes set on more specific items (traces) will override those on less specific items (graphs)")
 
 class Theme(): # Meant to be inherited
@@ -45,9 +45,9 @@ class ThemeDict(Theme, dict): # Basically a dict
             if isinstance(arg, dict):
                 for key in arg.keys():
                     if key not in ThemeValues:
-                        raise KeyError(f"{key} is not a valid key. See pozo.themes.help()")
+                        raise KeyError(f"{key} is not a valid key. See pozo_bugfix_fork.themes.help()")
             else:
-                raise ValueError("Can only pass dictionary like in pozo.themes.help() to constructor")
+                raise ValueError("Can only pass dictionary like in pozo_bugfix_fork.themes.help() to constructor")
         super().__init__(*args, **kwargs)
 
 
@@ -55,12 +55,12 @@ class ThemeDict(Theme, dict): # Basically a dict
         for arg in args:
             for key in arg.keys():
                 if key not in ThemeValues:
-                    raise KeyError(f"{key} is not a valid key. See pozo.themes.help()")
+                    raise KeyError(f"{key} is not a valid key. See pozo_bugfix_fork.themes.help()")
         super().update(*args, **kwargs)
 
     def __setitem__(self, k, v):
         if k not in ThemeValues:
-            raise KeyError(f"{k} is not a valid key. See pozo.themes.help()")
+            raise KeyError(f"{k} is not a valid key. See pozo_bugfix_fork.themes.help()")
         super().__setitem__(k, v)
 
     def deepcopy(self):
@@ -108,7 +108,7 @@ class Themeable(): # Meant to be inherited by objects
         return self._get_theme()
 
 # Above are inheritables
-from pozo.themes.theme_tools import * # should it be relative?
+from pozo_bugfix_fork.themes.theme_tools import * # should it be relative?
 # Below is implementations
 themes = {'cangrejo': MnemonicDictionary(tables.cangrejo)}
 cangrejo = MnemonicDictionary(tables.cangrejo)

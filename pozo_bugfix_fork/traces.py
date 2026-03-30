@@ -2,19 +2,19 @@ import warnings
 import pint
 import numpy as np
 from .drawable import Drawable, VersionedProperty
-import pozo.units as pzu
+import pozo_bugfix_fork.units as pzu
 
 
 class Trace(Drawable):
     _data = VersionedProperty()
     _unit = VersionedProperty()
     def set_name(self, name):
-        warnings.warn("names are no longer used in pozo, use position. string selectors will search for mnemonics", DeprecationWarning)
+        warnings.warn("names are no longer used in pozo_bugfix_fork, use position. string selectors will search for mnemonics", DeprecationWarning)
         self.set_mnemonic(name)
         return super().set_name(name)
 
     def get_name(self):
-        warnings.warn("names are no longer used in pozo, use position. string selectors will search for mnemonics", DeprecationWarning)
+        warnings.warn("names are no longer used in pozo_bugfix_fork, use position. string selectors will search for mnemonics", DeprecationWarning)
         return super().get_name()
 
 
@@ -229,5 +229,5 @@ class Trace(Drawable):
 
 class Data(Trace):
     def __init__(self, data, **kwargs):
-        warnings.warn("pozo.Data is deprecated, use pozo.Trace", DeprecationWarning)
+        warnings.warn("pozo_bugfix_fork.Data is deprecated, use pozo_bugfix_fork.Trace", DeprecationWarning)
         super().__init__(self, data, **kwargs)

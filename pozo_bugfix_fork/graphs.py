@@ -1,9 +1,9 @@
 import warnings
 import lasio # quiero quitar esto pero en el futuro
-import pozo
-import pozo.units as pzu
-import pozo.renderers as pzr
-import pozo.themes as pzt
+import pozo_bugfix_fork
+import pozo_bugfix_fork.units as pzu
+import pozo_bugfix_fork.renderers as pzr
+import pozo_bugfix_fork.themes as pzt
 import ood
 
 import re
@@ -43,14 +43,14 @@ class Graph(ood.Observer, pzt.Themeable):
                     if ('optional' in axis_options and axis_options['optional']):
                         continue
                     raise RuntimeError(f"Missing any mnemonics for {axis_name}")
-                unit = pozo.units.parse_unit_from_curve(found_curve)
-                axes.append(pozo.Axis(pozo.Trace(
+                unit = pozo_bugfix_fork.units.parse_unit_from_curve(found_curve)
+                axes.append(pozo_bugfix_fork.Axis(pozo_bugfix_fork.Trace(
                         found_curve.data,
                         depth = yaxis,
                         mnemonic = mnemonic,
                         unit = unit,
                         depth_unit = yaxis_unit), name = axis_name))
-            if axes: tracks.append(pozo.Track(axes))
+            if axes: tracks.append(pozo_bugfix_fork.Track(axes))
         if not tracks: raise RuntimeError("No tracks were created")
         return tracks
 
@@ -121,7 +121,7 @@ class Graph(ood.Observer, pzt.Themeable):
                     self.add_welly_object(ar[0], **kwargs)
             elif str(type(ar)) == WELLY_WELL_TYPE:
                 self.add_welly_object(ar, **kwargs)
-            elif isinstance(ar, (pozo.Trace, pozo.Axis, pozo.Track)):
+            elif isinstance(ar, (pozo_bugfix_fork.Trace, pozo_bugfix_fork.Axis, pozo_bugfix_fork.Track)):
                 self.add_tracks(ar)
             elif isinstance(ar, (set, list, tuple)):
                 if _no_loop: raise RuntimeError(f"Found a list in a list to process, please don't pass any nested lists: {ar}")
@@ -141,7 +141,7 @@ class Graph(ood.Observer, pzt.Themeable):
             if not yaxis_unit and hasattr(yaxis, "unit"):
                 yaxis_unit = yaxis.unit
             else:
-                warnings.warn("Not sure what yaxis units are.", pozo.PozoWarning)
+                warnings.warn("Not sure what yaxis units are.", pozo_bugfix_fork.pozo_bugfix_forkWarning)
             if hasattr(yaxis, "data"):
                 yaxis = yaxis.data
             if len(yaxis) != len(ar.index):
@@ -168,7 +168,7 @@ class Graph(ood.Observer, pzt.Themeable):
             if yaxis_name is not None and curve.mnemonic == yaxis_name:
                 continue
 
-            mnemonic = pozo.deLASio(curve.mnemonic)
+            mnemonic = pozo_bugfix_fork.deLASio(curve.mnemonic)
             if include and len(include) != 0 and curve.mnemonic not in include:
                 continue
             elif exclude and len(exclude) != 0 and curve.mnemonic in exclude:
@@ -186,7 +186,7 @@ class Graph(ood.Observer, pzt.Themeable):
             else:
                 unit = pzu.parse_unit_from_curve(curve)
 
-            trace = pozo.Trace(
+            trace = pozo_bugfix_fork.Trace(
                 curve.data,
                 depth=yaxis,
                 mnemonic=mnemonic,
@@ -209,7 +209,7 @@ class Graph(ood.Observer, pzt.Themeable):
                 yaxis_name = yaxis.mnemonic
             if not yaxis_unit and hasattr(yaxis, "units"):
                 yaxis_unit = pzu.registry.parse_unit_from_context(
-                    pozo.deLASio(yaxis.mnemonic), yaxis.units, yaxis.values
+                    pozo_bugfix_fork.deLASio(yaxis.mnemonic), yaxis.units, yaxis.values
                 )
             else:
                 warnings.warn("Not sure what yaxis units are.")
@@ -218,14 +218,14 @@ class Graph(ood.Observer, pzt.Themeable):
         elif yaxis_name and yaxis_name in ar.data.keys():
             yaxis = ar.data[yaxis_name]
             yaxis_unit = pzu.registry.parse_unit_from_context(
-                pozo.deLASio(yaxis.mnemonic), yaxis.units, yaxis.values
+                pozo_bugfix_fork.deLASio(yaxis.mnemonic), yaxis.units, yaxis.values
             )
 
         for curve in ar.data.values():
             if yaxis_name is not None and curve.mnemonic == yaxis_name:
                 continue
 
-            mnemonic = pozo.deLASio(curve.mnemonic)
+            mnemonic = pozo_bugfix_fork.deLASio(curve.mnemonic)
             if include and len(include) != 0 and curve.mnemonic not in include:
                 continue
             elif exclude and len(exclude) != 0 and curve.mnemonic in exclude:
@@ -253,10 +253,10 @@ class Graph(ood.Observer, pzt.Themeable):
             else:
                 depth = curve.index
                 depth_unit = pzu.parse_unit_from_context(
-                    pozo.deLASio(curve.index_name), curve.index_name, curve.index
+                    pozo_bugfix_fork.deLASio(curve.index_name), curve.index_name, curve.index
                 )
 
-            trace = pozo.Trace(
+            trace = pozo_bugfix_fork.Trace(
                 curve.values,
                 depth=depth,
                 mnemonic=mnemonic,
@@ -267,21 +267,21 @@ class Graph(ood.Observer, pzt.Themeable):
             self.add_tracks(trace)
 
     def _check_types(self, *tracks):
-        accepted_types = (pozo.Axis, pozo.Trace, pozo.Track)
+        accepted_types = (pozo_bugfix_fork.Axis, pozo_bugfix_fork.Trace, pozo_bugfix_fork.Track)
         raw_return = []
         for track in tracks:
             if isinstance(track, (list)):
                 raw_return.extend(self._check_types(*tracks))
             elif not isinstance(track, accepted_types):
                 raise TypeError(
-                    f"Axis.add_tracks() only accepts axes, tracks, and traces: pozo objects, not {type(track)}"
+                    f"Axis.add_tracks() only accepts axes, tracks, and traces: pozo_bugfix_fork objects, not {type(track)}"
                 )
             intermediate = track
-            if isinstance(intermediate, pozo.Trace):
-                intermediate = pozo.Axis(intermediate, name=intermediate.get_name())
-            if isinstance(intermediate, pozo.Axis):
-                intermediate = pozo.Track(intermediate, name=intermediate.get_name())
-            if isinstance(intermediate, pozo.Track):
+            if isinstance(intermediate, pozo_bugfix_fork.Trace):
+                intermediate = pozo_bugfix_fork.Axis(intermediate, name=intermediate.get_name())
+            if isinstance(intermediate, pozo_bugfix_fork.Axis):
+                intermediate = pozo_bugfix_fork.Track(intermediate, name=intermediate.get_name())
+            if isinstance(intermediate, pozo_bugfix_fork.Track):
                 raw_return.append(intermediate)
         return raw_return
 
@@ -327,25 +327,25 @@ class Graph(ood.Observer, pzt.Themeable):
 
     # get_items
     def get_tracks(self, *selectors, **kwargs):
-        selectors = pozo.str_to_HasLog(selectors)
+        selectors = pozo_bugfix_fork.str_to_HasLog(selectors)
         return super().get_items(*selectors, **kwargs)
 
     # get_item
     def get_track(self, selector=0, **kwargs):
-        selector = pozo.str_to_HasLog(selector)
+        selector = pozo_bugfix_fork.str_to_HasLog(selector)
         return super().get_item(selector, **kwargs)
 
     # pop items
     def pop_tracks(self, *selectors, **kwargs):
-        selectors = pozo.str_to_HasLog(selectors)
+        selectors = pozo_bugfix_fork.str_to_HasLog(selectors)
         return super().pop_items(*selectors, **kwargs)
 
     def combine_tracks(self, selector, *selectors):
-        selector = pozo.str_to_HasLog(selector)
-        selectors = pozo.str_to_HasLog(selectors)
+        selector = pozo_bugfix_fork.str_to_HasLog(selector)
+        selectors = pozo_bugfix_fork.str_to_HasLog(selectors)
         sink = self.get_track(selector, strict_index=False)
         if sink is None:
-            if isinstance(selector, (pozo.Trace, pozo.Axis, pozo.Track)):
+            if isinstance(selector, (pozo_bugfix_fork.Trace, pozo_bugfix_fork.Axis, pozo_bugfix_fork.Track)):
                 self.add_tracks(selector)
                 sink = selector
             else:
@@ -353,7 +353,7 @@ class Graph(ood.Observer, pzt.Themeable):
                     "The first argument must be a track that exists or a new track track/axis/trace to add"
                 )
         for sel in selectors:
-            if isinstance(sel, pozo.Track) and not self.has_track(sel):
+            if isinstance(sel, pozo_bugfix_fork.Track) and not self.has_track(sel):
                 self.add_tracks(sel)
         source = self.pop_tracks(*selectors, sort=False, exclude=[sink])
         for track in source:
@@ -363,19 +363,19 @@ class Graph(ood.Observer, pzt.Themeable):
 
     # what about whitelabelling all the other stuff
     def has_track(self, selector):
-        selector = pozo.str_to_HasLog(selector)
+        selector = pozo_bugfix_fork.str_to_HasLog(selector)
         return super().has_item(selector)
 
     def reorder_all_tracks(self, order):
-        order = pozo.str_to_HasLog(order)
+        order = pozo_bugfix_fork.str_to_HasLog(order)
         super().reorder_all_items(order)
 
     def move_tracks(self, *selectors, **kwargs):
-        selectors = pozo.str_to_HasLog(selectors)
+        selectors = pozo_bugfix_fork.str_to_HasLog(selectors)
         super().move_items(*selectors, **kwargs)
 
     def get_axes(self, *selectors, **kwargs):
-        selectors = pozo.str_to_HasLog(selectors)
+        selectors = pozo_bugfix_fork.str_to_HasLog(selectors)
         all_axes = []
         for track in self.get_tracks():
             all_axes.extend(track.get_axes(*selectors, **kwargs))
@@ -387,7 +387,7 @@ class Graph(ood.Observer, pzt.Themeable):
         return ret[0]
 
     def get_traces(self, *selectors, **kwargs):
-        selectors = pozo.str_to_HasLog(selectors)
+        selectors = pozo_bugfix_fork.str_to_HasLog(selectors)
         all_traces = []
         for track in self.get_tracks():
             all_traces.extend(track.get_traces(*selectors, **kwargs))
@@ -412,7 +412,7 @@ class Graph(ood.Observer, pzt.Themeable):
         descr = "Depth"
         return lasio.CurveItem(mnemonic=mnemonic, unit=unit, value="", descr=descr, data=trace.get_depth())
 
-    # to_las_CurveItems use 5 parameters to can transform data from pozo.Trace
+    # to_las_CurveItems use 5 parameters to can transform data from pozo_bugfix_fork.Trace
     # to a list with the data as lasio.CurveItem
     def to_las_CurveItems(self, *selectors, **kwargs):
         values = kwargs.pop('values', None)
@@ -432,8 +432,8 @@ class Graph(ood.Observer, pzt.Themeable):
 
             # LAS objects resolve False, not sure why
             if units: # accepting anything other than an array doesn't make sense, how often will all unit be the same - AP
-                # pzm (pozomath) is a private repository, public users of this repository won't have access to it - AP
-                if not pozo.verify_array_len(units, traces):
+                # pzm (pozo_bugfix_forkmath) is a private repository, public users of this repository won't have access to it - AP
+                if not pozo_bugfix_fork.verify_array_len(units, traces):
                     raise ValueError(f"If you are using an array for units, it must be the same size as traces: {len(traces)}")
                 unit = units[index]
             else:
@@ -443,7 +443,7 @@ class Graph(ood.Observer, pzt.Themeable):
             unit = unit.upper() # las standard all uppercase
 
             if values:
-                if not pozo.verify_array_len(values, traces):
+                if not pozo_bugfix_fork.verify_array_len(values, traces):
                     raise ValueError("If you are using an array for values, it must be the same size as traces")
                 value = values[index]
             elif ( trace.original_data is not None and
@@ -452,8 +452,8 @@ class Graph(ood.Observer, pzt.Themeable):
             else: value = ""
 
             if descriptions:
-                if pozo.is_array(descriptions):
-                    if not pozo.verify_array_len(descriptions, traces):
+                if pozo_bugfix_fork.is_array(descriptions):
+                    if not pozo_bugfix_fork.verify_array_len(descriptions, traces):
                         raise ValueError("If you are using an array for description, it must be the same size as traces")
                     descr = descriptions[index]
                 else: descr = descriptions
@@ -475,11 +475,11 @@ class Graph(ood.Observer, pzt.Themeable):
 
         return lasio_list
 
-    # to_las use 2 parameters to can transform data from pozo object or
+    # to_las use 2 parameters to can transform data from pozo_bugfix_fork object or
     # lasio.CurveItem to a lasio.LASFile
     def to_las(self, *selectors, **kwargs):
         template = kwargs.pop("template", lasio.LASFile()) #
-        strategy = kwargs.pop("strategy", "pozo-only")
+        strategy = kwargs.pop("strategy", "pozo_bugfix_fork-only")
         priority_new = kwargs.pop("priority_new", True)
 
         # Bad vibes feeding random stuff to a .read(file), also increasing surface area of attack and dependency - AP
@@ -487,16 +487,16 @@ class Graph(ood.Observer, pzt.Themeable):
         if template and str(type(template)) != LAS_TYPE:
             raise TypeError("Templates must be a lasio LAS Object")
         else:
-            strategy = "pozo-only"
+            strategy = "pozo_bugfix_fork-only"
 
-        pozo_curves = self.to_las_CurveItems(*selectors, plate=template, **kwargs)
+        pozo_bugfix_fork_curves = self.to_las_CurveItems(*selectors, plate=template, **kwargs)
 
         if strategy == "merge":
             double_mnemonics = {}
             for curve in template.curves:
                 if curve.original_mnemonic != curve.mnemonic:
                     double_mnemonics[curve.original_mnemonic] = True
-            for curve in pozo_curves:
+            for curve in pozo_bugfix_fork_curves:
                 if curve.mnemonic in double_mnemonics:
                     warnings.warn(f"Ambiguous merge: there are several curves in this template with mnemonic {curve.mnemonic}. Please delete one or more manually with las.delete_curve")
                 if curve.mnemonic in template.curves:
@@ -505,19 +505,19 @@ class Graph(ood.Observer, pzt.Themeable):
                 template.append_curve_item(curve)
 
         elif strategy == "add":
-            for curve in pozo_curves:
+            for curve in pozo_bugfix_fork_curves:
                 template.append_curve_item(curve)
 
-        elif strategy == "pozo-only": # this isn't correct, you need to delete curves AP
+        elif strategy == "pozo_bugfix_fork-only": # this isn't correct, you need to delete curves AP
             all_curves = []
             for curve in template.curves: # could probably copy .keys()
                 all_curves.append(curve.mnemonic)
             for mnemonic in all_curves:
                 template.delete_curve(mnemonic)
-            for curve in [ self.depth_to_las_CurveItem(self.get_traces(*selectors)[0]) ]+ pozo_curves:
+            for curve in [ self.depth_to_las_CurveItem(self.get_traces(*selectors)[0]) ]+ pozo_bugfix_fork_curves:
                 template.append_curve_item(curve)
         else:
-            raise ValueError("Avaialble strategies are merge, add, and pozo-only")
+            raise ValueError("Avaialble strategies are merge, add, and pozo_bugfix_fork-only")
 
         for i, curve in enumerate(template.curves):
             descr = curve.descr

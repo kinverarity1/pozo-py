@@ -1,10 +1,10 @@
-# Qué es Pozo?
+# Qué es pozo_bugfix_fork?
 
 ## El árbol
 Si se tiene un graph `Graph`:
 ```
-import pozo
-myGraph = pozo.Graph()
+import pozo_bugfix_fork
+myGraph = pozo_bugfix_fork.Graph()
 ```
 
 Se tiene esto:
@@ -18,8 +18,8 @@ Antes de agregar los datos, agreguemos unos `Track`:
 
 ```
 myGraph.add_tracks(
-	pozo.Track(name="track1"),
-	pozo.Track(name="track2")
+	pozo_bugfix_fork.Track(name="track1"),
+	pozo_bugfix_fork.Track(name="track2")
 )
 ```
 
@@ -33,7 +33,7 @@ Si hacemos `myGraph.render()` aún no hace nada, debemos agregar unos datos:
 x = [2, 2, 1, 4, 5, 6]
 y = [1, 2, 3, 4, 5, 6]
 
-new_data = pozo.Data(x, depth=y, mnemonic="test")
+new_data = pozo_bugfix_fork.Data(x, depth=y, mnemonic="test")
 
 # Y donde se pone ese Data:
 
@@ -47,19 +47,19 @@ Listo:
 
 ESPERA! De donde se saca el `Axis`?
 
-#### Creación Automatica de Pozo
+#### Creación Automatica de pozo_bugfix_fork
 
-Un `pozo.Trace` está **contenido SIEMPRE** por un `pozo.Axis`, a su vez este está **contenido SIEMPRE** por un `pozo.Track`, que está **contenido SIEMPRE!** por un `pozo.Graph`.
+Un `pozo_bugfix_fork.Trace` está **contenido SIEMPRE** por un `pozo_bugfix_fork.Axis`, a su vez este está **contenido SIEMPRE** por un `pozo_bugfix_fork.Track`, que está **contenido SIEMPRE!** por un `pozo_bugfix_fork.Graph`.
 
 Si se agrega algo más bajo en la jerarquía a algo más alto, los intermedios se crearán automaticamente: Si se agrega un`Axis` a un `Graph`, se crea un `Track` entre los dos. Si se agrega un `Trace` a un `Graph`, se crea un `Axis` y u `Track`...
 
 _O se hace todo a mano:_
 
 ```
-aGraph = pozo.Graph()
-aTrack = pozo.Track()
-anAxis = pozo.Axis()
-aTrace = pozo.Trace()
+aGraph = pozo_bugfix_fork.Graph()
+aTrack = pozo_bugfix_fork.Track()
+anAxis = pozo_bugfix_fork.Axis()
+aTrace = pozo_bugfix_fork.Trace()
 
 aGraph.add_tracks(aTrack)
 aTrack.add_axes(aAxis)
@@ -68,7 +68,7 @@ anAxis.add_traces(aTrace)
 ### Renderizar
 A ver, hagamos un `myGraph.render()`, y recibimos:
 
-<p align=center><img src=../../images/internal/simple_pozo.png /></p>
+<p align=center><img src=../../images/internal/simple_pozo_bugfix_fork.png /></p>
 
 Muy bien.
 
@@ -79,7 +79,7 @@ Muy bien.
 
 ### Crear:
 
-`newGraph = pozo.Graph()` se toman objetos de pozo o un archivo tipo LAS como argumentos, y se crea un `Track` por cada una. También se toman los siguientes argumentos opcionales (para usar durante renderización):
+`newGraph = pozo_bugfix_fork.Graph()` se toman objetos de pozo_bugfix_fork o un archivo tipo LAS como argumentos, y se crea un `Track` por cada una. También se toman los siguientes argumentos opcionales (para usar durante renderización):
 * `show_depth`: True/False
 * `depth_position`: 0, 1, 2, 3, 4
 * `depth`: [minimo, maximo]
@@ -92,16 +92,16 @@ Muy bien.
 	
 `someGraph.pop_tracks()`: Se toman `selector`, y se devuelen los `Track`, pero también los quita del `someGraph` 
 
-`someGraph.add_tracks()`: Se toman `pozo.Data`, `pozo.Axis`, o `pozo.Track`, se agregan al `Graph`, y se devuelvan los `Track` nuevos
+`someGraph.add_tracks()`: Se toman `pozo_bugfix_fork.Data`, `pozo_bugfix_fork.Axis`, o `pozo_bugfix_fork.Track`, se agregan al `Graph`, y se devuelvan los `Track` nuevos
 
-`someGraph.combine_tracks()`: Se toman `selector` o `pozo.Track`, se destruyen, y se agregan todos al primer `selector` puesto (el que no es destruído) 
+`someGraph.combine_tracks()`: Se toman `selector` o `pozo_bugfix_fork.Track`, se destruyen, y se agregan todos al primer `selector` puesto (el que no es destruído) 
 
 `someGraph.move_tracks()`: Se toman `selectors` y `position=?` para poner en el orden nuevo
 
 
 ### Mostrar:
 
-`someGraph.render()`: Se intenta mostrar el gráfico. Se toman las mismas opciones extra de `pozo.Graph()`
+`someGraph.render()`: Se intenta mostrar el gráfico. Se toman las mismas opciones extra de `pozo_bugfix_fork.Graph()`
 
 ### Especiales:
 
@@ -111,7 +111,7 @@ Muy bien.
 
 ### Crear:
 
-`newTrack = pozo.Track()` se toman objetos de pozo y `name=?`
+`newTrack = pozo_bugfix_fork.Track()` se toman objetos de pozo_bugfix_fork y `name=?`
 
 ### Manipular:
 
@@ -119,7 +119,7 @@ Muy bien.
 
 `someTrack.get_name()`: Se devuelve el nombre actual
 
-`someTrack.add_axes()`: Se toman objetos de pozo y se devuelven
+`someTrack.add_axes()`: Se toman objetos de pozo_bugfix_fork y se devuelven
 
 `someTrack.get_axes()`: Se toman `selector` y se devuelven los `Axis` si se existen
 
@@ -133,7 +133,7 @@ Lo mismo.
 
 ### Crear:
 
-`myTrace = pozo.Trace(data, depth=algo, mnemonic="algo")`: Estos tres son requeridos. Se pueden poner `unit=` y `depth_unit=` también.
+`myTrace = pozo_bugfix_fork.Trace(data, depth=algo, mnemonic="algo")`: Estos tres son requeridos. Se pueden poner `unit=` y `depth_unit=` también.
 
 ### Manipular:
 
@@ -166,11 +166,11 @@ Lo mismo.
 
 Normalmente, un selector es un número (posición) o nombre. Hay unos especiales:
 
-* un objeto de Pozo (`Track`, etc) tambien funcionan y encuentran sus mismos.
+* un objeto de pozo_bugfix_fork (`Track`, etc) tambien funcionan y encuentran sus mismos.
 ```
-track1 = pozo.Track()
-track2 = pozo.Track()
+track1 = pozo_bugfix_fork.Track()
+track2 = pozo_bugfix_fork.Track()
 graph1.add_tracks(track1)
 len(graph1.get_tracks(track1, track2)) == 1
 ```
-* `pozo.HasLog("MNEMOTÉCNICA")` buscará cada dato, para ver si la cosa que buscas tiene esa "MNEMOTÉCNICA"
+* `pozo_bugfix_fork.HasLog("MNEMOTÉCNICA")` buscará cada dato, para ver si la cosa que buscas tiene esa "MNEMOTÉCNICA"

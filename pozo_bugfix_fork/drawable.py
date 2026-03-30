@@ -1,5 +1,5 @@
 import ood
-import pozo.themes as pzt
+import pozo_bugfix_fork.themes as pzt
 import warnings
 # test versions
 # do some string and object representations of everything
@@ -13,7 +13,7 @@ import warnings
 class VersionedProperty:
     def __set_name__(self, owner, name):
         if type(owner) == str(Drawable):
-            raise AttributeError(f"{name} must be a member of a class inheriting pozo.drawable.Drawable, not {owner}. Is type {type(owner)}.")
+            raise AttributeError(f"{name} must be a member of a class inheriting pozo_bugfix_fork.drawable.Drawable, not {owner}. Is type {type(owner)}.")
         self._private_name = "_" + name
         self._name = name
 

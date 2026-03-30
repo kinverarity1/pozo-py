@@ -87,17 +87,17 @@ def check_las(las, registry=registry, HTML_out=True, divid=""):
         warnings.simplefilter("default")
         warnings.filterwarnings("error", category=MissingLasUnitWarning)
         d = chr(0X1e) # delimiter
-        col_names = f"mnemonic{d}las unit{d}pozo mapping{d}confidence{d}parsed{d}description{d}min{d}med{d}max{d}#NaN"
+        col_names = f"mnemonic{d}las unit{d}pozo_bugfix_fork mapping{d}confidence{d}parsed{d}description{d}min{d}med{d}max{d}#NaN"
         result = [col_names] if HTML_out else []
         for curve in las.curves:
             resolved = None
-            pozo_match = None
+            pozo_bugfix_fork_match = None
             confidence = None
             parsed = None
             try:
                 resolved = registry.resolve_las_unit(curve.mnemonic, curve.unit, curve.data)
                 if resolved is not None:
-                    pozo_match = resolved.unit
+                    pozo_bugfix_fork_match = resolved.unit
                     confidence = resolved.confidence
                 parsed = registry.parse_unit_from_context(curve.mnemonic, curve.unit, curve.data)
                 if resolved is None: raise MissingLasUnitWarning("Parsed directly from LAS, probably wrong")
@@ -109,7 +109,7 @@ def check_las(las, registry=registry, HTML_out=True, divid=""):
             curve_data = dict(
                     mnemonic = curve.mnemonic,
                     las_unit = curve.unit,
-                    pozo_match = pozo_match,
+                    pozo_bugfix_fork_match = pozo_bugfix_fork_match,
                     confidence = confidence,
                     parsed_unit = parsed,
                     desc = desc,

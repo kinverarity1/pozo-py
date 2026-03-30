@@ -10,11 +10,11 @@ from .tracks import Track # noqa
 from .graphs import Graph # noqa
 from .annotations import Note # noqa
 
-import pozo.themes as themes # noqa
-import pozo.renderers as renderers # noqa
-import pozo.units as units # noqa
+import pozo_bugfix_fork.themes as themes # noqa
+import pozo_bugfix_fork.renderers as renderers # noqa
+import pozo_bugfix_fork.units as units # noqa
 
-class PozoWarning(UserWarning):
+class pozo_bugfix_forkWarning(UserWarning):
     pass
 
 # These are all utility functions
@@ -22,7 +22,7 @@ def deLASio(mnemonic):
     return mnemonic.split(":", 1)[0] if ":" in mnemonic else mnemonic
 
 # is_array use the input data to verify if is pint data or other type that has
-# __len__ and return a boolean. Be careful with this, it will return true for Pozo objects.
+# __len__ and return a boolean. Be careful with this, it will return true for pozo_bugfix_fork objects.
 def is_array(value):
     if isinstance(value, str): return False
     if isinstance(value, pint.Quantity):

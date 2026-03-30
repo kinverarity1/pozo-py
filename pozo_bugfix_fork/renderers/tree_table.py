@@ -1,4 +1,4 @@
-import pozo.renderers as pzr
+import pozo_bugfix_fork.renderers as pzr
 from IPython.display import HTML, display, Javascript
 import html
 

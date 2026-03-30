@@ -1,5 +1,5 @@
 import pytest
-import pozo.themes as pzt
+import pozo_bugfix_fork.themes as pzt
 
 def test_Theme():
     assert type(pzt.Theme()) == pzt.Theme

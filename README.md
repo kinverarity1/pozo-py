@@ -1,11 +1,11 @@
-[para español](https://github.com/geopozo/pozo-py/blob/main/docs/es/L%C3%89ANME.md)
+[para español](https://github.com/geopozo_bugfix_fork/pozo_bugfix_fork-py/blob/main/docs/es/L%C3%89ANME.md)
 
-# 🐰 Pozo Well Visualizer
+# 🐰 pozo_bugfix_fork Well Visualizer
 
-Pozo is an open source, intuitive api for visualizing well logs. It uses [plotly](https://github.com/plotly/plotly.py) to render interactive graphs.
+pozo_bugfix_fork is an open source, intuitive api for visualizing well logs. It uses [plotly](https://github.com/plotly/plotly.py) to render interactive graphs.
 
 ```bash
-$ pip install pozo
+$ pip install pozo_bugfix_fork
 ```
 
 Don't forget `pip install lasio` if you're using lasio! If you're using jupyter, `pip install ipywidgets nbformat` as well.
@@ -13,12 +13,12 @@ Don't forget `pip install lasio` if you're using lasio! If you're using jupyter,
 ## Simplest Usage
 
 ```python
-import pozo
+import pozo_bugfix_fork
 import lasio
 las = lasio.read("SALADIN.LAS")
 
 # You can specify the data you are interested in
-myGraph = pozo.Graph(las, include=["CALI", "CGR", "LLS", "ILD", "LLD", "NPH", "RHOB"])
+myGraph = pozo_bugfix_fork.Graph(las, include=["CALI", "CGR", "LLS", "ILD", "LLD", "NPH", "RHOB"])
 
 # This is a good theme
 myGraph.set_theme("cangrejo") # recommended theme!
@@ -50,7 +50,7 @@ graph1.render(height=800, depth_position=1, depth=[1080, 1180])
 <p align="center"><img src="docs/images/log_example.png" /> </p>
 
 
-A `pozo.Graph` is made up of `pozo.Track`, which is made up of `pozo.Axis`, which is made up of `pozo.Trace`, which contains `data` and `depth`. 
+A `pozo_bugfix_fork.Graph` is made up of `pozo_bugfix_fork.Track`, which is made up of `pozo_bugfix_fork.Axis`, which is made up of `pozo_bugfix_fork.Trace`, which contains `data` and `depth`. 
 
 #### Theming
 
@@ -91,7 +91,7 @@ popped_tracks  = graph1.pop_tracks("CGR", 3)     # by name or position
 
 # Note: The name is often the mnemonic. But not always, like in combined tracks.
 # To search explicitly by mnemonic:
-popped_tracks2 = graph1.pop_tracks(pozo.HasLog("CGR"))
+popped_tracks2 = graph1.pop_tracks(pozo_bugfix_fork.HasLog("CGR"))
 ```
 
 ## Adding Data Manually
@@ -122,4 +122,4 @@ new_tracks[0].set_theme({"color":"red", range=[0, 1], range_unit="fraction"})
 
 ### Units
 
-`pozo.units.check_las(las_object)` is a function that can help you verify the validy of LAS data. It will list the units it thinks it is and the ranges of values and number of NaNs.
+`pozo_bugfix_fork.units.check_las(las_object)` is a function that can help you verify the validy of LAS data. It will list the units it thinks it is and the ranges of values and number of NaNs.

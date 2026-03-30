@@ -1,13 +1,13 @@
 # Units
-The units interface is based off package `pint`. It can be accessed w/ `pozo.units`.
+The units interface is based off package `pint`. It can be accessed w/ `pozo_bugfix_fork.units`.
 
 ## Main Functions
 
 *some of this is likely somewhat changed, but the basic structure is the same*
 
-It exposes a pint registry `pozo.units.registry` object, and a quantity function, `pozo.units.Q()`.
+It exposes a pint registry `pozo_bugfix_fork.units.registry` object, and a quantity function, `pozo_bugfix_fork.units.Q()`.
 
-`pozo.units.registry` is an enhanced pint registry:
+`pozo_bugfix_fork.units.registry` is an enhanced pint registry:
 
 * It has units registers specific to geology.
 * It has an extra API for mapping LAS-format unit specification (CM = centimeters, for example) to pint-format, which is better since it's based off of SI.
@@ -21,14 +21,14 @@ The registry has several important custom methods:
 as well as some normal methods:
 * `parse_units(unit)` which is part of the pint library.
 
-`pozo.units.Q(magnitude, unit)` takes a number and a unit (a string or object) to produce a `pint.quanity` object. The individual parts can be accessed with `variable.magnitude` and `variable.unit`.
+`pozo_bugfix_fork.units.Q(magnitude, unit)` takes a number and a unit (a string or object) to produce a `pint.quanity` object. The individual parts can be accessed with `variable.magnitude` and `variable.unit`.
 
 ## Utility Functions
-Module `pozo.units` also has utility functions:
+Module `pozo_bugfix_fork.units` also has utility functions:
 
-`pozo.units.check_las(las, registry=registry)` will read a LAS file a produce information about our confidence in the units. This displays a table, if it can.
+`pozo_bugfix_fork.units.check_las(las, registry=registry)` will read a LAS file a produce information about our confidence in the units. This displays a table, if it can.
 
-`pozo.units.parse_unit_from_curve(curve, registry=registry)` is a wrapper to a method of our enhanced `pozo.registry` object which, taking a curve and interpreting its LAS-format unit identifier into a normal standard unit.
+`pozo_bugfix_fork.units.parse_unit_from_curve(curve, registry=registry)` is a wrapper to a method of our enhanced `pozo_bugfix_fork.registry` object which, taking a curve and interpreting its LAS-format unit identifier into a normal standard unit.
 
 
 ## Registry Customizations

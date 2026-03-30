@@ -1,9 +1,9 @@
-# 🐰 Pozo: Visualizador de... pozos!
+# 🐰 pozo_bugfix_fork: Visualizador de... pozo_bugfix_forks!
 
-Pozo es una API intuitiva, de código abierto, para visualizar registros de pozos. Se usa [plotly](https://github.com/plotly/plotly.py) para renderizar gráficos interactivos.
+pozo_bugfix_fork es una API intuitiva, de código abierto, para visualizar registros de pozo_bugfix_forks. Se usa [plotly](https://github.com/plotly/plotly.py) para renderizar gráficos interactivos.
 
 ```bash
-$ pip install pozo
+$ pip install pozo_bugfix_fork
 ```
 
 Si usas lasio recuerda `pip install lasio`. Si usas jupyter entonces `pip install ipywidgets nbformat`.
@@ -20,12 +20,12 @@ Si usas lasio recuerda `pip install lasio`. Si usas jupyter entonces `pip instal
 ## Uso Sencillo
 
 ```python
-import pozo
+import pozo_bugfix_fork
 import lasio
 las = lasio.read("SALADIN.LAS")
 
 # Se puede indicar los datos relevantes
-myGraph = pozo.Graph(las, include=["CALI", "CGR", "LLS", "ILD", "LLD", "NPH", "RHOB"])
+myGraph = pozo_bugfix_fork.Graph(las, include=["CALI", "CGR", "LLS", "ILD", "LLD", "NPH", "RHOB"])
 
 # Cangrejo es un buen tema predeterminado para empezar!
 myGraph.set_theme("cangrejo") # recomendado!
@@ -56,7 +56,7 @@ graph1.render(height=800, depth_position=1, depth=[1080, 1180])
 ```
 <p align="center"><img src="../images/log_example.png" /> </p>
 
-Un `pozo.Graph` se construye por un `pozo.Track`, que contiene `pozo.Axes`, que tiene `pozo.Data`.
+Un `pozo_bugfix_fork.Graph` se construye por un `pozo_bugfix_fork.Track`, que contiene `pozo_bugfix_fork.Axes`, que tiene `pozo_bugfix_fork.Data`.
 
 #### Temas
 
@@ -70,7 +70,7 @@ Un `pozo.Graph` se construye por un `pozo.Track`, que contiene `pozo.Axes`, que 
 
 Temas pegadas en cosas mas especificas tienen prioridad. Es decir, un tema por un `Axis` se da antes de un tema por un `Track`. Si no hay clave pertinente en el `Axis`, se busca los otros objetos en la jerarquía.
 
-El tema `"cangrejo"` está incluido en pozo. Se emplea el `mnemonic` de los datos para determinar el color, rango, and unidad. Pero este no nos entrega toda la información, así que hay dos opciones:
+El tema `"cangrejo"` está incluido en pozo_bugfix_fork. Se emplea el `mnemonic` de los datos para determinar el color, rango, and unidad. Pero este no nos entrega toda la información, así que hay dos opciones:
 
 *Se nota: Temas por un `Trace` solo funcionan con ciertas claves.*
 
@@ -96,7 +96,7 @@ popped_tracks  = graph1.pop_tracks("CGR", 3)     # por nombre o posición
 
 # Nota: El `name` suele ser el `mnemonic`. Pero no siempre, como con vías compuestas.
 # Para buscar por `mnemonic`:
-popped_tracks2 = graph1.pop_tracks(pozo.HasLog("CGR")) # pozo.HasLog( "MNEMONIC" )
+popped_tracks2 = graph1.pop_tracks(pozo_bugfix_fork.HasLog("CGR")) # pozo_bugfix_fork.HasLog( "MNEMONIC" )
 ```
 
 ## Agregar Data a mano
@@ -130,4 +130,4 @@ graph.add_tracks(new_track)
 
 ### Unidades
 
-`pozo.units.check_las(las_object)` es una funcion que te ayuda verificar los datos y las unidades en un LAS. Crea un tabla de las unidades en forma las y la confianza de la interpretación.
+`pozo_bugfix_fork.units.check_las(las_object)` es una funcion que te ayuda verificar los datos y las unidades en un LAS. Crea un tabla de las unidades en forma las y la confianza de la interpretación.

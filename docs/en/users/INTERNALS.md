@@ -1,10 +1,10 @@
-# What is Pozo, really?
+# What is pozo_bugfix_fork, really?
 
 ## The Tree
 Let's say you have a `Graph`.
 ```
-import pozo
-myGraph = pozo.Graph()
+import pozo_bugfix_fork
+myGraph = pozo_bugfix_fork.Graph()
 ```
 
 This is what you have:
@@ -18,8 +18,8 @@ Before we add data, let's add some tracks:
 
 ```
 myGraph.add_tracks(
-	pozo.Track(name="track1"),
-	pozo.Track(name="track2")
+	pozo_bugfix_fork.Track(name="track1"),
+	pozo_bugfix_fork.Track(name="track2")
 )
 ```
 
@@ -33,7 +33,7 @@ Those don't have data, but now our internal data structure looks like this:
 x = [2, 2, 1, 4, 5, 6]
 y = [1, 2, 3, 4, 5, 6]
 
-new_trace = pozo.Trace(x, depth=y, mnemonic="test")
+new_trace = pozo_bugfix_fork.Trace(x, depth=y, mnemonic="test")
 
 # But where do we add the trace?
 
@@ -47,19 +47,19 @@ Voilà:
 
 WAIT! Where did the "Axis" box come from?
 
-#### Automatic Pozo Creation
+#### Automatic pozo_bugfix_fork Creation
 
-A `pozo.Trace` is **ALWAYS contained** by a `pozo.Axis` is **ALWAYS contained** by a `pozo.Track` is **ALWAYS contained** by a `pozo.Graph`.
+A `pozo_bugfix_fork.Trace` is **ALWAYS contained** by a `pozo_bugfix_fork.Axis` is **ALWAYS contained** by a `pozo_bugfix_fork.Track` is **ALWAYS contained** by a `pozo_bugfix_fork.Graph`.
 
 If you add a lower-level thing to an upper-level thing, the intermediate things will be created automatically: If you add an `Axis` to a `Graph`, it creates a `Track`. If you add a `Trace` to a `Graph`, it creates an `Axis` and a `Track`.
 
 _Or you can do it all manually:_
 
 ```
-aGraph = pozo.Graph()
-aTrack = pozo.Track()
-anAxis = pozo.Axis()
-aTrace = pozo.Trace()
+aGraph = pozo_bugfix_fork.Graph()
+aTrack = pozo_bugfix_fork.Track()
+anAxis = pozo_bugfix_fork.Axis()
+aTrace = pozo_bugfix_fork.Trace()
 
 aGraph.add_tracks(aTrack)
 aTrack.add_axes(aAxis) # order here doesn't matter
@@ -68,20 +68,20 @@ anAxis.add_traces(aTrace)
 ### Render
 Anyway, now if we `myGraph.render()`, we get this:
 
-<p align=center><img src=../../images/internal/simple_pozo.png /></p>
+<p align=center><img src=../../images/internal/simple_pozo_bugfix_fork.png /></p>
 
 Very good.
 
 ### Quick Reference
 
-*This is not exhaustive, it's meant to illustrate that `pozo.Graph/Track/Axis/Trace` are all very similiar and have similiar mechanics for retreiving, editing, etc children. They also all have a `get_traces()` function if you just want to get at the data for an entire graph or section.* 
+*This is not exhaustive, it's meant to illustrate that `pozo_bugfix_fork.Graph/Track/Axis/Trace` are all very similiar and have similiar mechanics for retreiving, editing, etc children. They also all have a `get_traces()` function if you just want to get at the data for an entire graph or section.* 
 
 ## `Graph()`
 
 
 ### Create New:
 
-`newGraph = pozo.Graph()` can take pozo objects or a las file as arguments, and will create tracks for each one. It can also take the following arguments used during rendering:
+`newGraph = pozo_bugfix_fork.Graph()` can take pozo_bugfix_fork objects or a las file as arguments, and will create tracks for each one. It can also take the following arguments used during rendering:
 * `show_depth`: True/False
 * `depth_position`: 0, 1, 2, 3, 4
 * `depth`: [min, max]
@@ -94,16 +94,16 @@ Very good.
 	
 `someGraph.pop_tracks()`: Takes `selector`s like a above, and returns the tracks too, but also removes them from the graph
 
-`someGraph.add_tracks()`: Takes `pozo.Data`, `pozo.Axis`, or `pozo.Track`, adds them to the `Graph`, and returns the new `Track`s
+`someGraph.add_tracks()`: Takes `pozo_bugfix_fork.Data`, `pozo_bugfix_fork.Axis`, or `pozo_bugfix_fork.Track`, adds them to the `Graph`, and returns the new `Track`s
 
-`someGraph.combine_tracks()`: Takes `selector`s or `pozo.Track`, and adds them all to the first track listed
+`someGraph.combine_tracks()`: Takes `selector`s or `pozo_bugfix_fork.Track`, and adds them all to the first track listed
 
 `someGraph.move_tracks()`: Takes `selectors` and `position=?` to reorder them
 
 
 ### Display:
 
-`someGraph.render()`: Try to print out your graph. It takes the same extra arguments as `pozo.Graph()`
+`someGraph.render()`: Try to print out your graph. It takes the same extra arguments as `pozo_bugfix_fork.Graph()`
 
 ### Specials:
 
@@ -113,7 +113,7 @@ Very good.
 
 ### Create New:
 
-`newTrack = pozo.Track()` can take pozo objects and `name=?`
+`newTrack = pozo_bugfix_fork.Track()` can take pozo_bugfix_fork objects and `name=?`
 
 ### Manipulate:
 
@@ -121,7 +121,7 @@ Very good.
 
 `someTrack.get_name()`: returns the current name
 
-`someTrack.add_axes()`: takes pozo objects and returns the new axes
+`someTrack.add_axes()`: takes pozo_bugfix_fork objects and returns the new axes
 
 `someTrack.get_axes()`: takes `selector`s and returns the axes if they exist
 
@@ -135,7 +135,7 @@ Is very similiar to `Track()` except it's `get_traces()` `add_traces()` `pop_tra
 
 ### Create Traces:
 
-`myData = pozo.Trace(data, depth=something, mnemonic="something")`: These three are required. But you can also supply `unit=` and `depth_unit=`.
+`myData = pozo_bugfix_fork.Trace(data, depth=something, mnemonic="something")`: These three are required. But you can also supply `unit=` and `depth_unit=`.
 
 ### Manipulate:
 
@@ -167,11 +167,11 @@ Is very similiar to `Track()` except it's `get_traces()` `add_traces()` `pop_tra
 
 Normally, a selector is a number (position) or a name. There are others:
 
-* Every pozo object is a selector for itself:
+* Every pozo_bugfix_fork object is a selector for itself:
 ```
-track1 = pozo.Track()
-track2 = pozo.Track()
+track1 = pozo_bugfix_fork.Track()
+track2 = pozo_bugfix_fork.Track()
 graph1.add_tracks(track1)
 len(graph1.get_tracks(track1, track2)) == 1
 ```
-* `pozo.HasLog("MNEMONIC")` will search every data for a particular object and return the pozo Object you're looking for if it finds it.
+* `pozo_bugfix_fork.HasLog("MNEMONIC")` will search every data for a particular object and return the pozo_bugfix_fork Object you're looking for if it finds it.

@@ -4,7 +4,7 @@ v0.9.26:
  - TreeTable() renderer now better organized and with options
  - cpus=1 on makemovie now turns off parallel library
  - Themes now reject non-relevant keys
- - pozo.themes.help() may help!
+ - pozo_bugfix_fork.themes.help() may help!
  - Themes now have override and fallback
  - Themes now have copy
 v0.9.25:
@@ -46,14 +46,14 @@ v0.9.16:
  - Add ability to specify color range on render
  - Can now specify depth for xp by index
  - Add function to produce videos!
- - Add a reverse unit map to pozo.units.registry
+ - Add a reverse unit map to pozo_bugfix_fork.units.registry
  - Specify whole graph annotations by depth!
 v0.9.15:
  - Documentation improvements
  - Enhanced information about units in check_las
  - Units override when establish `Graph` w/ unit_map={}
 v0.9.14:
- - BIG BREAKING CHANGE: change pozo.Data to pozo.Trace
+ - BIG BREAKING CHANGE: change pozo_bugfix_fork.Data to pozo_bugfix_fork.Trace
 v0.9.13:
  - flesh out crossplot api
 v0.9.10:

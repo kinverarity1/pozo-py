@@ -2,7 +2,7 @@ import os
 import warnings
 
 import numpy as np
-import pozo
+import pozo_bugfix_fork
 os.environ['PINT_ARRAY_PROTOCOL_FALLBACK'] = "0" # from numpy/pint documentation
 import pint # noqa
 
@@ -59,7 +59,7 @@ class LasRegistry(pint.UnitRegistry):
     def resolve_SI_unit_to_las(self, mnemonic, unit):
         unit = unit if isinstance(unit, pint.Unit) else self.parse_units(unit)
         # TODO: looking up the dimension would be nice
-        mnemonic = pozo.deLASio(mnemonic)
+        mnemonic = pozo_bugfix_fork.deLASio(mnemonic)
         if mnemonic in self._reverse_mnemonic_units and unit in self._reverse_mnemonic_units[mnemonic]:
             return self._reverse_mnemonic_units[mnemonic][unit]
         elif unit in self._reverse_mnemonic_units["-"]:
@@ -68,7 +68,7 @@ class LasRegistry(pint.UnitRegistry):
 
 
     def resolve_las_unit(self, mnemonic, unit, data):
-        mnemonic = pozo.deLASio(mnemonic)
+        mnemonic = pozo_bugfix_fork.deLASio(mnemonic)
         # unit = unit
         max_val = np.nanmax(data)
         min_val = np.nanmin(data)
@@ -105,7 +105,7 @@ class LasRegistry(pint.UnitRegistry):
                     warnings.warn(f"Couldn't parse unit: {e}", MissingLasUnitWarning)
                     return None
             except pint.UndefinedUnitError as e:
-                raise UnitException(f"'{unit}' for '{pozo.deLASio(mnemonic)}' not found.") from e
+                raise UnitException(f"'{unit}' for '{pozo_bugfix_fork.deLASio(mnemonic)}' not found.") from e
 
 # we now don't get confidence from string
 

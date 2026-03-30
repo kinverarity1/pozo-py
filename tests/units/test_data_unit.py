@@ -1,14 +1,14 @@
 import pytest
-import pozo.traces
-import pozo.units as pzu
+import pozo_bugfix_fork.traces
+import pozo_bugfix_fork.units as pzu
 
 
 def a_data(data=[1], depth=[1], unit=None, depth_unit=None):
-    return pozo.traces.Trace(data, depth=depth, name="1", unit=unit, depth_unit=depth_unit)
+    return pozo_bugfix_fork.traces.Trace(data, depth=depth, name="1", unit=unit, depth_unit=depth_unit)
 
 def test_data_units():
     with pytest.raises(ValueError):
-        pozo.traces.Trace([1], depth=None, name="!!!")
+        pozo_bugfix_fork.traces.Trace([1], depth=None, name="!!!")
     meter = pzu.registry.meter
     a_meter = pzu.Q([1], "meter")
 
