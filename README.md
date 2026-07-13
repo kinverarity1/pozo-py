@@ -1,5 +1,16 @@
 [para español](https://github.com/geopozo_bugfix_fork/pozo_bugfix_fork-py/blob/main/docs/es/L%C3%89ANME.md)
 
+# NOTE 2026
+
+pozo_bugfix_fork was forked from [pozo](https://github.com/geopozo/pozo-py) on 30 March 2026, in order to fix a number of minor bugs
+which prevented the use of the current version and release of pozo. The reason it was created was
+that there was no released version of pozo which worked with current major dependencies, particularly
+IPython.
+
+pozo_bugfix_fork was created from the last licensed release of pozo (June 21 2024: [f2a9c5d](https://github.com/geopozo/pozo-py/tree/f2a9c5dd8d5b54802813d0e3e0839f3b48e5b4ab)). The MIT license was removed in the following commit [b8951f8](https://github.com/geopozo/pozo-py/commit/b8951f8a696c38dfab9466628c38e6e46af06379). Subsequent commits made here were to fix the bugs described above
+and create a renamed release "pozo_bugfix_fork". No further development is expected to occur on 
+pozo_bugfix_fork other than for support (if even that); please refer back to the original pozo repository.
+
 # 🐰 pozo_bugfix_fork Well Visualizer
 
 pozo_bugfix_fork is an open source, intuitive api for visualizing well logs. It uses [plotly](https://github.com/plotly/plotly.py) to render interactive graphs.
